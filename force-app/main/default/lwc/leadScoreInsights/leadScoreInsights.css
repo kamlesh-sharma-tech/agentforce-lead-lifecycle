@@ -1,0 +1,37 @@
+.custom-container {
+    border-radius: 1rem;
+    background-color: #f9f9f9;
+}
+
+.custom-section-card {
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    background-color: #ffffff;
+    padding: 1rem;
+}
+
+.gauge {
+    width: 120px;
+    height: 60px;
+}
+
+.gauge-background {
+    fill: none;
+    stroke: #e0e0e0;
+    stroke-width: 8;
+}
+
+.gauge-fill {
+    fill: none;
+    stroke-width: 8;
+    transition: stroke-dashoffset 0.6s ease;
+}
+
+.gauge-text {
+    font-size: 12px;
+    fill: #333;
+}
+
+.section-item{
+    margin-top: .75rem;
+}

@@ -1,0 +1,84 @@
+<template>
+    <lightning-card>
+        <div slot="title" class="slds-text-align_center">
+            Follow-up Scheduler
+        </div>
+        <template lwc:if={notEligibleMessage}>
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <p>{notEligibleMessage}</p>
+            </div>
+        </template>
+        <template lwc:else>
+            <lightning-tabset active-tab-value={activeTab}>
+                <!-- Create Task Tab -->
+                <lightning-tab label="Create Task" value="createTask" onactive={handleTabChange}>
+                    <template if:true={showSlots}>
+                        <c-time-slot-picker slots-by-week={slots} show-tasks={showTask} record-id={recordId}
+                            onslotselected={handleSlotSelected} ontabchange={handleTabChangeEvent}
+                            ontasksaved={handleTaskCreation} onclosescreen={handleCancel}>
+                        </c-time-slot-picker>
+                    </template>
+                </lightning-tab>
+
+                <lightning-tab label="Confirm Availability" value="confirmAvailability" onactive={handleTabChange}>
+                    <template if:true={showSlots}>
+                        <c-time-slot-picker slots-by-week={slots} is-confirm-availability="true"
+                            onslotselected={handleAvailabilitySelected}>
+                        </c-time-slot-picker>
+
+                        <template if:true={selectedAvailability.length}>
+                            <div class="slds-m-top_medium slds-align_absolute-center">
+                                <lightning-button variant="neutral" label="Cancel"
+                                    onclick={handleCancel}></lightning-button>
+                                <lightning-button variant="brand" label="Send Availability Email"
+                                    onclick={handleSendAvailabilityEmail} style="margin-left:10px">
+                                </lightning-button>
+                            </div>
+                        </template>
+                    </template>
+                </lightning-tab>
+
+                <lightning-tab label="Schedule Meeting" value="Schedule Meeting" onactive={handleTabChange}>
+                    <template if:true={showMeeting}>
+                        <c-time-slot-picker slots-by-week={slots} show-tasks={showTask} record-id={recordId}
+                            onslotselected={handleMeetingSlotSelected} ontabchange={handleTabChangeEvent}
+                            is-schedule-meeting="true">
+                        </c-time-slot-picker>
+                    </template>
+
+                    <template if:true={meetingSlot}>
+                        <div class="slds-p-around_medium">
+                            <p style="margin-top:-20px">
+                                Do you want to send an invite for
+                                <b> {formattedMeetingSlot} </b>
+                                to <b>{leadEmail}</b>?
+                            </p>
+                            <div class="slds-m-top_medium">
+                                <lightning-textarea name="email" label="Additional Email"
+                                    placeholder="Please enter comma separated emails" value={selectedEmail}
+                                    onchange={handleEmailChange} style="width: 50%;">
+                                </lightning-textarea>
+                                <lightning-input label="Meeting Duration(In Minutes)" required
+                                    placeholder="Please suggest a meeting duration in minutes" value={selectedDuration}
+                                    onchange={handleDurationChange} style="width: 50%;">
+                                </lightning-input>
+                            </div>
+                            <div class="slds-m-top_medium slds-align_absolute-center">
+                                <lightning-button variant="neutral" label="Cancel"
+                                    onclick={handleCancel}></lightning-button>
+                                <lightning-button variant="brand" label="Send Invite" onclick={handleSendInvite}
+                                    style="margin-left:10px">
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </template>
+                </lightning-tab>
+            </lightning-tabset>
+            <template if:true={callTheFlow}>
+                <lightning-flow flow-api-name="Get_Lead_Activity_Timeline" flow-input-variables={inputVariables}
+                    onstatuschange={handleFlowStatusChange}>
+                </lightning-flow>
+            </template>
+        </template>
+    </lightning-card>
+</template>

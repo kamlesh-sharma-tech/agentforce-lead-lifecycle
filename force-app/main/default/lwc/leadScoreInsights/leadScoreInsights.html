@@ -1,0 +1,171 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+
+    <template if:true={error}>
+        <div class="slds-text-color_error slds-m-around_medium">{error}</div>
+    </template>
+
+    <div>
+        <div class="slds-box slds-theme_default slds-p-around_medium custom-container">
+            <div class="slds-grid slds-grid_align-spread slds-gutters slds-m-bottom_large">
+                <div class="slds-col">
+                    <div class="slds-text-heading_medium slds-text-title_caps slds-text-align_left" style="font-size: 16px;font-weight:500;">
+                        Lead Score Summary
+                    </div>
+
+                </div>
+
+                <div class="slds-col slds-align-top">
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh Insight"
+                        title="Refresh Insight"
+                        onclick={handleOpenModal}
+                        class="slds-float_right"
+                    ></lightning-button-icon>
+                </div>
+            </div>
+
+            <template if:true={canQualify}>
+                <div class="slds-m-top_medium slds-align_absolute-center">
+                    <lightning-button
+                        label="Qualify Lead"
+                        variant={qualifyButtonVariant}
+                        onclick={handleOpenQualifyModal}
+                        class="slds-m-bottom_small"
+                        disabled={isQualified}
+                    ></lightning-button>
+                </div>
+            </template>
+
+            <template if:true={showQualifyModal}>
+                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <h2 class="slds-modal__title slds-hyphenate">{qualifyModalTitle}</h2>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium" style="text-align:center;">
+                            <p class="slds-m-bottom_medium">{qualifyModalMessage}</p>
+                            <div class="slds-m-top_medium" style="display:flex;justify-content:center;gap:8px;">
+                                <lightning-button variant="brand" label="Yes" onclick={handleConfirmQualify}></lightning-button>
+                                <lightning-button variant="neutral" label="No" onclick={handleCloseQualifyModal}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+
+            <div class="grid" style="display: flex;align-items:anchor-center;justify-content:center; margin-bottom: 20px">
+                <div>
+                    <c-lead-conversion-average-score total-lead-score={totalLeadScore} onavgscore={getAvgScore}></c-lead-conversion-average-score>
+                </div>
+            </div>
+
+            <!-- <div class="custom-section-card">
+                <template for:each={leadScoreData.scoreBreakdown} for:item="section">
+                    <lightning-layout-item key={section.rule} size="12" padding="around-small">
+                        <div class="custom-section-card">
+                            <div class="slds-media">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="utility:custom_apps" size="x-small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <p class="slds-text-title_bold">{section.rule}</p>
+                                    <p class="slds-text-body_regular">
+                                        Score:
+                                        <lightning-badge
+                                            label={section.awardedLabel}
+                                            class={section.badgeTheme}
+                                        ></lightning-badge>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning-layout-item>
+                </template>
+            </div> -->
+
+            <!-- Score Card -->
+            <div class="custom-section-card slds-p-around_medium">
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <lightning-icon icon-name="utility:custom_apps" size="x-small"></lightning-icon>
+                    <p class="slds-text-title_bold slds-text-heading_small">Engagement Score</p>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-m-vertical_x-small">
+                        <p class="slds-m-right_small slds-text-body_regular">Overall Score</p>
+                        <lightning-badge label={totalLeadScore} class={customCss}></lightning-badge>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-m-vertical_x-small">
+                        <p class="slds-m-right_small slds-text-body_regular">Positive Score</p>
+                        <lightning-badge label={positiveScore} class="slds-theme_success"></lightning-badge>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-m-vertical_x-small">
+                        <p class="slds-m-right_small slds-text-body_regular">Negative Score</p>
+                        <lightning-badge label={negativeScore} class="slds-theme_error"></lightning-badge>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-m-vertical_x-small">
+                        <p class="slds-m-right_small slds-text-body_regular">Data Quality Score</p>
+                        <lightning-badge label={dataQualityScore} class="slds-theme_info"></lightning-badge>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-m-vertical_x-small">
+                        <p class="slds-m-right_small slds-text-body_regular">Email Link Clicked</p>
+                        <lightning-badge label={emailClicked} class="slds-theme_info"></lightning-badge>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-m-vertical_x-small">
+                        <p class="slds-m-right_small slds-text-body_regular">Email Opened</p>
+                        <lightning-badge label={emailOpenedScore} class="slds-theme_info"></lightning-badge>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="custom-section-card slds-p-around_medium" style="margin-top: 10px">
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <lightning-icon icon-name="utility:custom_apps" size="x-small"></lightning-icon>
+                    <p class="slds-text-title_bold slds-text-heading_small">Last 30 Days Activity</p>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-m-vertical_x-small">
+                        <p class="slds-m-right_small slds-text-body_regular">Webinar Attended</p>
+                        <lightning-badge label={webinarCount} class="slds-theme_info"></lightning-badge>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-grid slds-grid_vertical-align-center slds-m-vertical_x-small">
+                        <p class="slds-m-right_small slds-text-body_regular">Blog Visited</p>
+                        <lightning-badge label={blogCount} class="slds-theme_info"></lightning-badge>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <template if:true={isHandleRefreshInsightClick}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title slds-hyphenate">Are you sure you want to refresh this insight?</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" style="text-align: center;">
+                        <div class="slds-m-top_medium" style="display: flex;justify-content:center;gap:2px;">
+                            <lightning-button variant="brand" label="Yes" onclick={handleRefreshInsight}></lightning-button>
+                            <lightning-button variant="neutral" label="No" onclick={handleClosedModal}></lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+</template>

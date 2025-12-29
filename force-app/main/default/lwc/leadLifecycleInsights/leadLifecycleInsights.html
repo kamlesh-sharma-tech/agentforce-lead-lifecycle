@@ -1,0 +1,35 @@
+<template>
+    <lightning-accordion allow-multiple-sections-open>
+
+        <!-- Accordion Section 1: Data Quality Insights -->
+        <lightning-accordion-section name="dataQuality" label="Data Quality Insights">
+            <c-data-quality-insights record-id={recordId}></c-data-quality-insights>
+        </lightning-accordion-section>
+
+        <!-- Accordion Section 2: Duplicate Leads Insights -->
+        <lightning-accordion-section name="duplicateleads" label="Duplicate Leads Insights">
+            <c-duplicate-leads-insights record-id={recordId}></c-duplicate-leads-insights>
+        </lightning-accordion-section>
+
+        <!-- Accordion Section 3: Conversation Insights -->
+        <lightning-accordion-section name="conversationInsights" label="Conversation Insights">
+            <c-conversation-insights record-id={recordId}></c-conversation-insights>
+        </lightning-accordion-section>
+
+        <!-- Accordion Section 4: Path to Success -->
+        <lightning-accordion-section name="successPath" label="Path to Success">
+            <c-success-path-insights></c-success-path-insights>
+        </lightning-accordion-section>
+
+        <!-- Accordion Section 5: Lead Score Insights -->
+        <lightning-accordion-section name="contentRecommendation" label="Content Recommendation">
+            <c-engagement-recommendation record-id={recordId}></c-engagement-recommendation>
+        </lightning-accordion-section>
+
+        <!-- Accordion Section 5: Lead Score Insights -->
+        <!-- <lightning-accordion-section name="leadScoreInsights" label="Lead Score Insights">
+            <c-lead-score-insights record-id={recordId}></c-lead-score-insights>
+        </lightning-accordion-section> -->
+
+    </lightning-accordion>
+</template>

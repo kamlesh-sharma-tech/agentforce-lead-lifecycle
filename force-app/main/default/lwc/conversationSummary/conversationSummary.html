@@ -1,0 +1,122 @@
+<template>
+    <lightning-card title="AI Conversation Summary" icon-name="standard:bot">
+        <div class="slds-p-horizontal_medium">
+            
+            <!-- Action Buttons -->
+            <div class="slds-m-bottom_medium">
+                <lightning-button 
+                    label="Summarize Conversation" 
+                    variant="brand"
+                    onclick={handleGenerateSummary}
+                    disabled={isLoading}
+                    class="slds-m-right_small">
+                </lightning-button>
+                
+                <lightning-button 
+                    label="Refresh Summary" 
+                    variant="neutral"
+                    onclick={handleRefreshSummary}
+                    disabled={isLoading}
+                    if:true={hasSummary}>
+                </lightning-button>
+            </div>
+            
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-text-align_center slds-p-vertical_medium">
+                    <lightning-spinner alternative-text="Generating summary..." size="medium"></lightning-spinner>
+                    <p class="slds-text-body_regular slds-m-top_small">
+                        Analyzing conversation data and generating AI summary...
+                    </p>
+                </div>
+            </template>
+            
+            <!-- Summary Content -->
+            <template if:true={hasSummary}>
+                <lightning-accordion allow-multiple-sections-open>
+                    <lightning-accordion-section 
+                        name="summary" 
+                        label={summaryTitle}
+                        class="summary-section">
+                        
+                        <div class="slds-rich-text-editor__output">
+                            <lightning-formatted-rich-text 
+                                value={formattedSummary}>
+                            </lightning-formatted-rich-text>
+                        </div>
+                        
+                        <!-- Summary Metadata -->
+                        <div class="slds-m-top_medium slds-text-body_small slds-text-color_weak">
+                            <p>Last updated: {lastUpdated}</p>
+                            <p>Based on {totalRecords} conversation records</p>
+                        </div>
+                        
+                        <!-- Feedback Section -->
+                        <div class="slds-m-top_medium slds-border-top slds-p-top_medium">
+                            <h4 class="slds-text-heading_small slds-m-bottom_small">
+                                Was this summary helpful?
+                            </h4>
+                            
+                            <div class="slds-button-group" role="group">
+                                <lightning-button 
+                                    label="👍 Useful" 
+                                    variant={usefulButtonVariant}
+                                    onclick={handleUsefulFeedback}
+                                    class="feedback-button">
+                                </lightning-button>
+                                <lightning-button 
+                                    label="👎 Not Useful" 
+                                    variant={notUsefulButtonVariant}
+                                    onclick={handleNotUsefulFeedback}
+                                    class="feedback-button">
+                                </lightning-button>
+                            </div>
+                            
+                            <!-- Feedback Comments -->
+                            <template if:true={showFeedbackComments}>
+                                <div class="slds-m-top_small">
+                                    <lightning-textarea 
+                                        label="Additional Comments (Optional)"
+                                        value={feedbackComments}
+                                        onchange={handleFeedbackCommentChange}
+                                        max-length="500">
+                                    </lightning-textarea>
+                                    
+                                    <div class="slds-m-top_small">
+                                        <lightning-button 
+                                            label="Submit Feedback" 
+                                            variant="brand"
+                                            onclick={handleSubmitFeedback}
+                                            disabled={isSubmittingFeedback}>
+                                        </lightning-button>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-accordion-section>
+                </lightning-accordion>
+            </template>
+            
+            <!-- No Summary State -->
+            <template if:false={hasSummary}>
+                <template if:false={isLoading}>
+                    <div class="slds-text-align_center slds-p-vertical_large">
+                        <lightning-icon 
+                            icon-name="utility:comments" 
+                            size="large" 
+                            class="slds-m-bottom_small">
+                        </lightning-icon>
+                        <h3 class="slds-text-heading_medium slds-m-bottom_small">
+                            No Conversation Summary Available
+                        </h3>
+                        <p class="slds-text-body_regular slds-text-color_weak">
+                            Click "Summarize Conversation" to generate an AI-powered summary 
+                            of all emails, notes, and call transcripts for this lead.
+                        </p>
+                    </div>
+                </template>
+            </template>
+            
+        </div>
+    </lightning-card>
+</template>

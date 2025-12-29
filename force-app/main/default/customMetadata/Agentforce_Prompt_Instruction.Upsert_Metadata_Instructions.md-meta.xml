@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Upsert Metadata Instructions</label>
+    <protected>false</protected>
+    <values>
+        <field>Instruction__c</field>
+        <value xsi:type="xsd:string">&apos;Generate valid Salesforce metadata XML without Syntax Error (Like missing quotes) Do not add unnecessary spaces, attributes, or tags using below example&apos;
++ &apos;&lt;metadata xsi:type=CustomObject xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;description&gt;Sample object with all field data types&lt;/description&gt;&apos;
++ &apos;&lt;fullName&gt;School__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;School&lt;/label&gt;&apos;
++ &apos;&lt;pluralLabel&gt;Schools&lt;/pluralLabel&gt;&apos;
++ &apos;&lt;deploymentStatus&gt;Deployed&lt;/deploymentStatus&gt;&apos;
++ &apos;&lt;sharingModel&gt;ReadWrite&lt;/sharingModel&gt;&apos;
++ &apos;&lt;enableReports&gt;false&lt;/enableReports&gt;&apos;
++ &apos;&lt;allowInChatterGroups&gt;false&lt;/allowInChatterGroups&gt;&apos;
++ &apos;&lt;enableActivities&gt;false&lt;/enableActivities&gt;&apos;
++ &apos;&lt;enableFeeds&gt;false&lt;/enableFeeds&gt;&apos;
++ &apos;&lt;enableHistory&gt;false&lt;/enableHistory&gt;&apos;
++ &apos;&lt;enableSearch&gt;false&lt;/enableSearch&gt;&apos;
++ &apos;&lt;enableSharing&gt;true&lt;/enableSharing&gt;&apos;
++ &apos;&lt;enableStreamingApi&gt;true&lt;/enableStreamingApi&gt;&apos;
++ &apos;&lt;enableBulkApi&gt;true&lt;/enableBulkApi&gt;&apos;
++ &apos;&lt;nameField&gt;&apos;
++ &apos;&lt;label&gt;School Name&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Text&lt;/type&gt;&apos;
++ &apos;&lt;/nameField&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.Address__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Address&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Address&lt;/type&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.AutoNumberField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Auto Number&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;AutoNumber&lt;/type&gt;&apos;
++ &apos;&lt;displayFormat&gt;AN-{0000}&lt;/displayFormat&gt;&apos;
++ &apos;&lt;startingNumber&gt;1&lt;/startingNumber&gt;&apos;
++ &apos;&lt;externalId&gt;false&lt;/externalId&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.CheckboxField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Checkbox&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Checkbox&lt;/type&gt;&apos;
++ &apos;&lt;defaultValue&gt;false&lt;/defaultValue&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.CurrencyField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Currency&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Currency&lt;/type&gt;&apos;
++ &apos;&lt;precision&gt;18&lt;/precision&gt;&apos;
++ &apos;&lt;scale&gt;0&lt;/scale&gt;&apos;
++ &apos;&lt;defaultValue&gt;0&lt;/defaultValue&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.DateField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Date&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Date&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.DateTimeField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Date Time&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;DateTime&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.EmailField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Email&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Email&lt;/type&gt;&apos;
++ &apos;&lt;unique&gt;false&lt;/unique&gt;&apos;
++ &apos;&lt;externalId&gt;false&lt;/externalId&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.LookupField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Lookup Relationship&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Lookup&lt;/type&gt;&apos;
++ &apos;&lt;referenceTo&gt;Account&lt;/referenceTo&gt;&apos;
++ &apos;&lt;relationshipLabel&gt;Lookup_Relationship_Account&lt;/relationshipLabel&gt;&apos;
++ &apos;&lt;relationshipName&gt;RelatedAccount&lt;/relationshipName&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;User_Story_Result__c.User_Story__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;User Story&lt;/label&gt;&apos;
++ &apos;&lt;referenceTo&gt;User_Story__c&lt;/referenceTo&gt;&apos;
++ &apos;&lt;relationshipLabel&gt;User Story Results&lt;/relationshipLabel&gt;&apos;
++ &apos;&lt;relationshipName&gt;User_Story_Results&lt;/relationshipName&gt;&apos;
++ &apos;&lt;reparentableMasterDetail&gt;false&lt;/reparentableMasterDetail&gt;&apos;
++ &apos;&lt;trackTrending&gt;false&lt;/trackTrending&gt;&apos;
++ &apos;&lt;type&gt;MasterDetail&lt;/type&gt;&apos;
++ &apos;&lt;writeRequiresMasterRead&gt;false&lt;/writeRequiresMasterRead&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.NumberField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Number&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Number&lt;/type&gt;&apos;
++ &apos;&lt;precision&gt;18&lt;/precision&gt;&apos;
++ &apos;&lt;scale&gt;0&lt;/scale&gt;&apos;
++ &apos;&lt;defaultValue&gt;0&lt;/defaultValue&gt;&apos;
++ &apos;&lt;externalId&gt;false&lt;/externalId&gt;&apos;
++ &apos;&lt;unique&gt;false&lt;/unique&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.PercentField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Percent&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Percent&lt;/type&gt;&apos;
++ &apos;&lt;precision&gt;18&lt;/precision&gt;&apos;
++ &apos;&lt;scale&gt;0&lt;/scale&gt;&apos;
++ &apos;&lt;defaultValue&gt;0&lt;/defaultValue&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.PhoneField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Phone&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Phone&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.PicklistField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Picklist&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Picklist&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;valueSet&gt;&apos;
++ &apos;&lt;restricted&gt;true&lt;/restricted&gt;&apos;
++ &apos;&lt;valueSetDefinition&gt;&apos;
++ &apos;&lt;value&gt;&apos;
++ &apos;&lt;fullName&gt;Option1&lt;/fullName&gt;&apos;
++ &apos;&lt;default&gt;true&lt;/default&gt;&apos;
++ &apos;&lt;label&gt;Option1&lt;/label&gt;&apos;
++ &apos;&lt;/value&gt;&apos;
++ &apos;&lt;value&gt;&apos;
++ &apos;&lt;fullName&gt;Option2&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Option2&lt;/label&gt;&apos;
++ &apos;&lt;/value&gt;&apos;
++ &apos;&lt;/valueSetDefinition&gt;&apos;
++ &apos;&lt;/valueSet&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.PicklistField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Picklist&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Picklist&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;valueSet&gt;&apos;
++ &apos;&lt;valueSetName&gt;My_Global_Value_Set&lt;/valueSetName&gt;&apos;
++ &lt;restricted&gt;true&lt;/restricted&gt;&apos;
++ &apos;&lt;/valueSet&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.MultiPicklistField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Multi-Select Picklist&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;MultiselectPicklist&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;valueSet&gt;&apos;
++ &apos;&lt;value&gt;&apos;
++ &apos;&lt;fullName&gt;Value1&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Value1&lt;/label&gt;&apos;
++ &apos;&lt;/value&gt;&apos;
++ &apos;&lt;value&gt;&apos;
++ &apos;&lt;fullName&gt;Value2&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Value2&lt;/label&gt;&apos;
++ &apos;&lt;/value&gt;&apos;
++ &apos;&lt;value&gt;&apos;
++ &apos;&lt;fullName&gt;Value3&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Value3&lt;/label&gt;&apos;
++ &apos;&lt;/value&gt;&apos;
++ &apos;&lt;/valueSetDefinition&gt;&apos;
++ &apos;&lt;/valueSet&gt;&apos;
++ &apos;&lt;visibleLines&gt;2&lt;/visibleLines&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.MultiPicklistField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Multi-Select Picklist&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;MultiselectPicklist&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;valueSet&gt;&apos;
++ &apos;&lt;valueSetName&gt;My_Global_Value_Set&lt;/valueSetName&gt;&apos;
++ &lt;restricted&gt;true&lt;/restricted&gt;&apos;
++ &apos;&lt;/valueSet&gt;&apos;
++ &apos;&lt;visibleLines&gt;2&lt;/visibleLines&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.TextField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Text&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Text&lt;/type&gt;&apos;
++ &apos;&lt;length&gt;255&lt;/length&gt;&apos;
++ &apos;&lt;externalId&gt;false&lt;/externalId&gt;&apos;
++ &apos;&lt;unique&gt;false&lt;/unique&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.TextAreaField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Text Area&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;TextArea&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.LongTextAreaField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Long Text Area&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;LongTextArea&lt;/type&gt;&apos;
++ &apos;&lt;visibleLines&gt;3&lt;/visibleLines&gt;&apos;
++ &apos;&lt;length&gt;32000&lt;/length&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.RichTextAreaField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Rich Text Area&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Html&lt;/type&gt;&apos;
++ &apos;&lt;visibleLines&gt;2&lt;/visibleLines&gt;&apos;
++ &apos;&lt;length&gt;32000&lt;/length&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.TimeField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Time&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Time&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.URLField__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;URL&lt;/label&gt;&apos;
++ &apos;&lt;type&gt;Url&lt;/type&gt;&apos;
++ &apos;&lt;required&gt;false&lt;/required&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=CustomField xmlns:xsi=http://www.w3.org/2001/XMLSchema-instance&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.Account_Number__c&lt;/fullName&gt;&apos;
++ &apos;&lt;label&gt;Account Number&lt;/label&gt;&apos;
++ &apos;&lt;formula&gt;Account__r.AccountNumber&lt;/formula&gt;&apos;
++ &apos;&lt;formulaTreatBlanksAs&gt;BlankAsZero&lt;/formulaTreatBlanksAs&gt;&apos;
++ &apos;&lt;type&gt;Text&lt;/type&gt;&apos;
++ &apos;&lt;description&gt;Stores full Description&lt;/description&gt;&apos;
++ &apos;&lt;inlineHelpText&gt;Enter the full Help Text&lt;/inlineHelpText&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos;&lt;metadata xsi:type=ValidationRule&gt;&apos;
++ &apos;&lt;fullName&gt;Test__c.Account_Required&lt;/fullName&gt;&apos;
++ &apos;&lt;active&gt;true&lt;/active&gt;&apos;
++ &apos;&lt;errorConditionFormula&gt;ISBLANK( Account__c )&lt;/errorConditionFormula&gt;&apos;
++ &apos;&lt;errorDisplayField&gt;Account__c&lt;/errorDisplayField&gt;&apos;
++ &apos;&lt;errorMessage&gt;An Account must be associated with the Student record.&lt;/errorMessage&gt;&apos;
++ &apos;&lt;/metadata&gt;&apos;
+
++ &apos; Strictly follow the above XML format. Do not add any additional tags, Don&apos;t modify the structure, Don&apos;t add any extra spaces. If not added visible Lines, then add visible Lines in MultiselectPicklist, LongTextArea, and Html Type field. Do not generate metadata for the example objects and fields mentioned in the above XML unless explicitly instructed by the user. Use this &apos;</value>
+    </values>
+</CustomMetadata>

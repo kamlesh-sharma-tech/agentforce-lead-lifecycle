@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Life_Cycle_Setting__c</fullName>
+    <label>Lead Life Cycle Setting</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Salesforce AI</fullName>
+                <default>false</default>
+                <label>Salesforce AI</label>
+            </value>
+            <value>
+                <fullName>Appsavio LLM</fullName>
+                <default>false</default>
+                <label>Appsavio LLM</label>
+            </value>
+            <value>
+                <fullName>Appsavio LLM Mock</fullName>
+                <default>false</default>
+                <label>Appsavio LLM Mock</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

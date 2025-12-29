@@ -1,0 +1,206 @@
+.gauge-container {
+    position: relative;
+    width: 100px;
+    height: 50px;
+    display: inline-block;
+    margin-top: -20px;
+}
+
+.gauge {
+    width: 100%;
+    height: 100%;
+}
+
+.gauge-background {
+    fill: none;
+    stroke: #e0e0e0;
+    stroke-width: 6;
+}
+
+.gauge-fill {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease-in-out;
+}
+
+.score-text {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.emoji {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.score {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.confirmation-popup {
+    position: fixed; /* instead of fixed */
+    background-color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 180px;
+    gap: 10px;
+    border: black solid 1px;
+    z-index: 90;
+}
+
+.close-x {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.confirmation-popup p {
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.confirmation-popup .button-container {
+    display: flex;
+    justify-content: right;
+    gap: 15px;
+    width: 100%;
+}
+
+.confirmation-popup button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease-in-out;
+}
+
+.confirmation-popup button:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.confirmation-popup button .slds-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.confirmation-popup button.confirm {
+    background-color: #bfd3f5;
+	color: #fff;
+}
+
+.confirmation-popup button.confirm:hover {
+    background-color: #bfd3f5;
+}
+
+.confirmation-popup button.close {
+    background-color: rgb(227 113 113);
+    color: #fff;
+}
+
+.confirmation-popup button.close:hover {
+    background-color: rgb(227 113 113);
+}
+
+.poorData{
+    background-color: #ebc8c8;
+}
+
+.goodData{
+    background-color: #dfece0;
+}
+
+.feedback-icon{
+    --slds-c-icon-color-background: rgba(223, 142, 13, 0.927);
+    cursor: pointer;
+}
+
+.browserLogo{
+    height: 25px;
+    cursor: pointer;
+    margin-top: 3px;
+}
+
+.confidence-high {
+    background-color: #28a745 !important; /* Green */
+    color: white;
+    font-weight: bold;
+    border-radius: 0.25rem;
+}
+
+.confidence-medium {
+    background-color: #ff9800; /* Orange */
+    color: white;
+    font-weight: bold;
+    border-radius: 0.25rem;
+}
+
+.confidence-low {
+    background-color: #f44336; /* Red */
+    color: white;
+    font-weight: bold;
+    border-radius: 0.25rem;
+}
+
+.confidence-default {
+    background-color: #9e9e9e; /* Gray */
+    color: white;
+}
+.warning-banner {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: bold;
+    color: #856404;
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* .blink-button {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { box-shadow: 0 0 5px red; }
+    50% { box-shadow: 0 0 15px red; }
+    100% { box-shadow: 0 0 5px red; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+} */
+.textAreaBody {
+    --slds-c-textarea-sizing-min-height:175px !important;
+}
+.slds-textarea{
+    height: 100px;
+}

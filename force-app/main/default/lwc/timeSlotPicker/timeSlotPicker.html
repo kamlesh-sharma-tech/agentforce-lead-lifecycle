@@ -1,0 +1,79 @@
+<template>
+    <div class="slotContainer">
+        <lightning-tabset>
+            <template for:each={schedule} for:item="week">
+                <lightning-tab key={week.week} label={week.week} onactive={handleTabChange}>
+                    <div class="slds-p-around_medium">
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-combobox label="Select Date" options={week.options} value={week.selectedDate}
+                                    onchange={handleDateChange} style="width:90%">
+                                </lightning-combobox>
+                            </div>
+                            <template if:true={showTasks}>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input name="subject" label="Subject" value={selectedSubject}
+                                        onchange={handleSubjectChange} style="width: 90%;">
+                                    </lightning-input>
+                                </div>
+                            </template>
+                        </div>
+                        <template if:true={week.timesUI.length}>
+                            <p class="slds-m-top_medium">Available Times:</p>
+                            <ul class="slds-list_horizontal slds-has-dividers_right slds-m-top_small">
+                                <template for:each={week.timesUI} for:item="item">
+                                    <li key={item.time} class="slds-m-around_x-small">
+                                        <lightning-button label={item.time} data-time={item.time}
+                                            data-date={week.selectedDate} variant={item.variant} onclick={handleSelect}>
+                                        </lightning-button>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                        <template if:true={selectedTime}>
+                            <template if:true={isScheduleMeeting}>
+                                <div style="width: 17%; margin-top: 10px">
+                                    <lightning-input type="time" label="Select Time:" onchange={handleScheduleTimeChange} value={selectedTime}>
+                                    </lightning-input>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                </lightning-tab>
+            </template>
+            <template if:true={showTasks}>
+                <template if:true={showDateTime}>
+                    <div class="slds-p-around_medium" style="margin-top:-20px">
+                        <lightning-input type="DateTime" label="Follow-Up Date" value={dateTimeVal} timezone="Asia/Kolkata"
+                            onchange={handleTimeChange}>
+                        </lightning-input>
+                        <!-- <div class="slds-grid">
+                            <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="date"
+                        label="Follow-Up Date"
+                        value={selectedDate}
+                        onchange={handleDateChange}>
+                    </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="time"
+                        label="Follow-Up Time"
+                        value={selectedTime}
+                        onchange={handleTimeChange}>
+                    </lightning-input>
+                    </div>
+                    </div> -->
+                        <div class="slds-m-top_medium slds-align_absolute-center">
+                            <lightning-button variant="neutral" label="Cancel"
+                                onclick={handleCancel}></lightning-button>
+                            <lightning-button variant="brand" label="Create Task" onclick={handleCreateTask}
+                                style="margin-left:10px"></lightning-button>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </lightning-tabset>
+    </div>
+</template>

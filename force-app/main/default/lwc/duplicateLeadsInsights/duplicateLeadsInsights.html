@@ -1,0 +1,98 @@
+<template>
+    <div class="slds-m-around_medium">
+       
+        <template lwc:if={showDuplicateLeadsButton}>
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <button class="slds-button slds-button_brand" onclick={handleShowDuplicateLeads}>
+                    Get Duplicate Leads Insights
+                </button>
+            </div>
+        </template>
+        <template if:true={isLoading}>
+            <br>
+            <div class="slds-is-relative">
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="medium"
+                ></lightning-spinner>
+            </div>
+            <br>
+        </template>
+        <template if:true={showformattedDuplicateLeads}>
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_striped">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col" >
+                            <div class="slds-truncate">
+                                <lightning-input type="checkbox" class="selectAllCheckbox" onchange={handleSelectAll}>
+                                    </lightning-input>
+                            </div>
+                        </th>
+                        <th scope="col"><div class="slds-truncate">Lead</div></th>
+                        <th scope="col"><div class="slds-truncate">Email</div></th>
+                        <th scope="col"><div class="slds-truncate">Company</div></th>
+                        <th scope="col"><div class="slds-truncate">Reason</div></th>
+                        <th scope="col"><div class="slds-truncate">Action</div></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={formattedDuplicateLeads} for:item="lead">
+                        <tr key={lead.id}>
+                            <td>
+                                <lightning-input type="checkbox" data-id={lead.id} onchange={handleCheckboxChange}></lightning-input>
+                            </td>
+                            <td>
+                                <div class="slds-truncate">
+                                    <a href="#" target="_blank">{lead.Name}</a>
+                                </div>
+                            </td>
+                            <td><div class="slds-truncate">{lead.Email}</div></td>
+                            <td><div class="slds-truncate">{lead.Company}</div></td>
+                            <td><div class="slds-truncate">{lead.RuleReason}</div></td>
+                            <td><div class="slds-truncate">
+                                    <lightning-button label="Merge" class="slds-button" data-id={lead.id} onclick={handleAction}></lightning-button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            <template if:false={formattedDuplicateLeads}>
+                <div class="slds-align_absolute-center" >
+                <p class="slds-text-color_error" style="margin-top: revert; margin-bottom: revert; ">No Duplicate Leads Found.</p>
+                </div>
+            </template>
+            <div if:true={formattedDuplicateLeads} class="slds-m-top_medium">
+                <lightning-button label="Merged Leads" variant="brand" onclick={handleMergeDuplicateLeads} disabled={handleMergeLeadsButtonVisiblity}></lightning-button>
+            </div>
+        </template>
+
+        <template if:true={showConfirmModal}>
+            <div class="confirmation-popup" style={popupStyle}>
+                <p>Do you want to merge the selected lead?</p>
+                <div class="button-container">
+                    <button class="slds-button confirm" onclick={confirmRowLeadMerge}>
+                        <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                    </button>
+                    <button class="slds-button close" onclick={cancelRowLeadMerge}>
+                        <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+         <template if:true={showConfirmModalForMultipleLeads}>
+            <div class="confirmation-popup" style={popupStyle}>
+                <p>Do you want to merge the selected lead?</p>
+                <div class="button-container">
+                    <button class="slds-button confirm" onclick={confirmMerge}>
+                        <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                    </button>
+                    <button class="slds-button close" onclick={cancelMerge}>
+                        <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                    </button>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

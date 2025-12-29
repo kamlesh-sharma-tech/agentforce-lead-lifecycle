@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Delete Metadata Instructions</label>
+    <protected>false</protected>
+    <values>
+        <field>Instruction__c</field>
+        <value xsi:type="xsd:string">&apos;Generate valid Salesforce Metadata XML. Strictly follow the below example exactly for format:&apos;
+
++ &apos;&lt;type&gt;CustomObject&lt;/type&gt;&apos;
++ &apos;&lt;fullNames&gt;Custom_Object__c&lt;/fullNames&gt;&apos;
+
++ &apos;&lt;type&gt;CustomField&lt;/type&gt;&apos;
++ &apos;&lt;fullNames&gt;Field_one__c&lt;/fullNames&gt;&apos;
++ &apos;&lt;fullNames&gt;Field_two__c&lt;/fullNames&gt;&apos;
+ 
+
++ &apos;Group all &lt;fullNames&gt; under their corresponding &lt;type&gt;. Do not add unnecessary attributes and tags which are not defined in above example. Don&apos;t modify the structure. Use this &apos;</value>
+    </values>
+</CustomMetadata>

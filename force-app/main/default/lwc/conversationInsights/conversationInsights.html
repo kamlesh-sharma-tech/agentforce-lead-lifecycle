@@ -1,0 +1,159 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner
+            alternative-text="Loading"
+            size="medium">
+        </lightning-spinner>
+    </template>
+
+    <lightning-accordion allow-multiple-sections-open active-section-name="convSummary">
+
+        <lightning-accordion-section name="convSummary" label="AI Conversation Summary">
+            <div class="toolbar">
+                <lightning-button 
+                    variant="brand" 
+                    label="Summarize Email Conversation" 
+                    onclick={handleSummarizeEmailSummary}
+                    style="margin-right: 0.5rem;">
+                </lightning-button>
+                <lightning-button 
+                    variant="brand" 
+                    label="Summarize All Conversation" 
+                    onclick={handleSummarizeAllSummary}>
+                </lightning-button>
+            </div>
+
+            <template if:true={hasEmail}>
+                <div class="slds-box slds-theme_default slds-m-top_x-small">
+                    <lightning-formatted-rich-text class="summary-html" variant="label-hidden" value={emailSummary}>
+                    </lightning-formatted-rich-text>
+                
+                    <template if:true={hasNextSteps}>
+                        <div class="steps-row" role="group" aria-label="AI next steps">
+                            <template for:each={nextSteps} for:item="step">
+                                <lightning-button
+                                    key={step}
+                                    class="step-btn"
+                                    variant="brand-outline"
+                                    label={step}
+                                    data-label={step}
+                                    title={step}
+                                    data-step={step}
+                                    onclick={handleNextStepClick}>
+                                </lightning-button>
+                            </template>
+                        </div>
+                    </template>
+
+                </div>
+            </template>
+
+            <template if:false={hasEmail}>
+                <div class="slds-box slds-theme_warning slds-m-top_x-small" style="padding: 10px">
+                    <p class="slds-text-heading_small">There are no email conversations yet.</p>
+                </div>
+            </template>
+
+        </lightning-accordion-section>
+
+        <lightning-accordion-section name="nextBestReply" label="Next Best Reply">
+
+            <div style="display: flex; justify-content: flex-end; padding: 0.5rem;">
+              <lightning-button 
+                variant="neutral"
+                icon-name="utility:refresh"
+                label="Refresh Reply"
+                onclick={loadFollowUpEmail}
+                style="margin-right: 0.5rem;">
+            </lightning-button>
+
+                <lightning-button 
+                    variant="brand"
+                    label="Follow-Up Email" 
+                    onclick={handleFollowUpEmail}
+                    disabled={handleFollowUpEmailBtn}>
+                </lightning-button>
+            </div>
+
+            <template if:true={showReply}>
+              <div class="slds-box slds-theme_default slds-m-top_x-small" style="white-space: pre-wrap;">
+                  <p><strong>Subject:</strong> {emailSubject}</p><br>
+                  <p><strong>Body:</strong></p>
+                  <lightning-formatted-rich-text variant="label-hidden" value={emailBody}></lightning-formatted-rich-text>
+              </div>
+          </template>
+
+            <template if:false={hasEmail}>
+                <div class="slds-box slds-theme_warning slds-m-top_x-small" style="padding:10px">
+                    <p class="slds-text-heading_small">There are no email conversations yet.</p>
+                </div>
+            </template>
+
+        </lightning-accordion-section>
+
+    </lightning-accordion>
+
+    <template if:true={showMeetingModal}>
+      <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+
+          <div class="slds-modal__content slds-p-around_medium">
+              <c-follow-up-scheduler
+                  record-id={recordId}
+                  active-tab="Schedule Meeting"
+                  onclosescreen={closeMeetingModal}>
+              </c-follow-up-scheduler>
+          </div>
+
+          <div class="slds-modal__footer">
+            <button 
+              class="slds-button slds-button_neutral" 
+              onclick={closeMeetingModal}>
+              Close
+            </button>
+          </div>
+
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open" onclick={closeOnBackdrop}></div>
+    </template>
+
+    <!-- Choice Modal -->
+  <template if:true={showChoiceModal}>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+      <header class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">Follow up Email</h2>
+      </header>
+
+      <div class="slds-modal__content slds-p-around_medium">
+        <p class="slds-m-bottom_small">Select how you want to draft the email:</p>
+
+        <lightning-radio-group
+          name="draftChoice"
+          label="Draft options"
+          variant="label-hidden"
+          options={draftOptions}
+          type="radio"
+          value={selectedDraftOption}
+          onchange={handleDraftOptionChange}>
+        </lightning-radio-group>
+      </div>
+
+      <footer class="slds-modal__footer slds-grid slds-grid_align-spread">
+        <div>
+          <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+          </template>
+        </div>
+        <div>
+          <lightning-button variant="neutral" label="Cancel" onclick={closeChoice}></lightning-button>
+          <lightning-button class="slds-m-left_small" variant="brand" label="Continue" onclick={handleDraftContinue} disabled={isLoading}></lightning-button>
+        </div>
+      </footer>
+    </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+
+</template>

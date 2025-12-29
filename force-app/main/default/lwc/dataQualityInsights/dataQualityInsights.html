@@ -1,0 +1,371 @@
+<template>
+    <template lwc:if={showInsightsButton}>
+        <div class="slds-m-top_medium slds-align_absolute-center">
+            <button class="slds-button slds-button_brand" onclick={handleShowInsights}>
+                Get Data Quality Insights
+            </button>
+        </div>
+    </template>
+    <template lwc:if={callTheFlow}>
+        <lightning-flow flow-api-name="Data_Quality_Insights" flow-input-variables={inputVariables}
+            onstatuschange={handleFlowStatusChange}>
+        </lightning-flow>
+
+    </template>
+    <template lwc:if={formattedData}>
+        <!-- <template if:true={showDisqualifyPrompt}>
+            <div class="warning-banner">
+                <p>{disqualificationInsight}</p>
+                <button class="slds-button slds-button_brand" style={disButtonStyle} disabled={disableButton}
+                    onclick={handleDisqualifyLead}>{buttonLabel}</button>
+            </div>
+        </template> -->
+        <!-- <h2 class="slds-text-heading_large slds-text-align_center">Lead Health</h2> -->
+        <div class="slds-grid slds-grid_align-end slds-m-top_medium">
+            <div class="slds-col" style="margin-right: 20px;">
+                <button class="slds-button slds-button_neutral" style={disButtonStyle} disabled={disableButton}
+                    onclick={handleDisqualifyLead}>{buttonLabel}</button>
+            </div>
+            <div class="slds-col">
+                <lightning-button-icon icon-name="utility:refresh" alternative-text="Recalculate Data Quality Insights"
+                    title="Recalculate Data Quality Insights" onclick={handleRecalculateInsights}
+                    class=""></lightning-button-icon>
+            </div>
+            <div class="slds-col slds-p-left_medium slds-align-bottom">
+                <div class="gauge-container">
+                    <svg viewBox="0 0 100 50" class="gauge">
+                        <path class="gauge-background" d="M 10 50 A 40 40 0 1 1 90 50" />
+                        <path class="gauge-fill" d="M 10 50 A 40 40 0 1 1 90 50" stroke-dasharray="125.6"
+                            stroke-dashoffset={gaugeOffset} stroke={gaugeColor} />
+                    </svg>
+                    <div class="score-text">
+                        <div class="emoji" title={emojiTooltip}>{emojiFace}</div>
+                        <div class="score">{percentage}%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_striped"
+                style="margin-top:80px;">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col" >
+                            <div class="slds-truncate">
+                                <lightning-input type="checkbox" class="selectAllCheckbox" onchange={handleSelectAll}>
+                                    </lightning-input></div>
+                        </th>
+
+                        <th scope="col">
+                            <div class="slds-truncate">Field Name</div>
+                        </th>
+                        <th scope="col">
+                            <div class="slds-truncate">Field Value</div>
+                        </th>
+                        <th scope="col">
+                            <div class="slds-truncate">Output Message</div>
+                        </th>
+                        <th scope="col">
+                            <div class="slds-truncate">Rating</div>
+                        </th>
+                        <th scope="col">
+                            <div class="slds-truncate">Suggestion</div>
+                        </th>
+                        <th scope="col">
+                            <div class="slds-truncate"></div>
+                        </th>
+                    </tr>
+                </thead>
+            </table> -->
+
+
+        <lightning-accordion allow-multiple-sections-open active-section-name="poorData">
+            <lightning-accordion-section name="poorData" label="Poor Data Quality">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col">
+                                <div class="slds-truncate">
+                                    <lightning-input type="checkbox" class="selectAllCheckbox"
+                                        onchange={handleSelectAll}>
+                                    </lightning-input>
+                                </div>
+                            </th>
+                            <th scope="col" style="width: 15%;">
+                                <div class="slds-truncate slds-cell-wrap">Field Name</div>
+                            </th>
+                            <th scope="col" style="width: 20%;">
+                                <div class="slds-truncate slds-cell-wrap">Field Value</div>
+                            </th>
+                            <th scope="col" style="width: 30%;">
+                                <div class="slds-truncate slds-cell-wrap">Output Message</div>
+                            </th>
+                            <th scope="col" style="width: 10%;">
+                                <div class="slds-truncate slds-cell-wrap">Rating</div>
+                            </th>
+                            <th scope="col" style="width: 25%;">
+                                <div class="slds-truncate slds-cell-wrap">Suggestion</div>
+                            </th>
+                            <th scope="col" style="width: 15%;">
+                                <div class="slds-truncate slds-cell-wrap">Confidence Level</div>
+                            </th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template if:true={hasPoorData}>
+                            <template for:each={poorDataList} for:item="row">
+                                <tr key={row.fieldname} class="poorData">
+                                    <td>
+                                        <lightning-input type="checkbox" data-field={row.fieldname}
+                                            onchange={handleCheckboxChange}></lightning-input>
+                                    </td>
+                                    <td style="word-break: break-word;">
+                                        <div class="slds-truncate slds-cell-wrap">{row.fieldname}</div>
+                                    </td>
+                                    <td style="word-break: break-word;">
+                                        <div class="slds-truncate slds-cell-wrap">{row.fieldValue}</div>
+                                    </td>
+                                    <td style="word-break: break-word;">
+                                        <div class="slds-truncate slds-cell-wrap">{row.OutputMessage}</div>
+                                    </td>
+                                    <td style="word-break: break-word;">
+                                        <div class="slds-truncate slds-cell-wrap">{row.Rating}</div>
+                                    </td>
+                                    <td style="word-break: break-word;">
+
+                                        <div if:true={row.suggestValue}>
+                                            <button title={row.suggestionReason} onclick={handleFixTypo}
+                                                data-field={row.fieldname} data-value={row.suggestValue}
+                                                class="slds-button slds-button_success slds-button_pill">
+                                                <span class="slds-m-right_xx-small">{row.suggestValue}</span>
+                                                <lightning-icon icon-name="utility:check" size="x-small"
+                                                    alternative-text="Tick"></lightning-icon>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <template if:true={row.suggestValue}>
+                                            <lightning-badge label={row.confidenceLevel} class={row.confidenceClass}
+                                                style="background-color: rgb(62 168 187); color: white;"></lightning-badge>
+                                        </template>
+                                    </td>
+
+                                    <td>
+                                        <lightning-icon icon-name="action:question_post_action"
+                                            alternative-text="Give Feedback" size="x-small" title="Give feedback"
+                                            class="slds-m-left_x-small feedback-icon" data-field={row.fieldname}
+                                            onclick={handleFeedbackClick}>
+                                        </lightning-icon>
+                                    </td>
+                                    <!-- <td><div class="slds-truncate">{row.typoSuggestion}</div></td> -->
+                                </tr>
+                            </template>
+                        </template>
+
+                    </tbody>
+                    <template if:false={hasPoorData}>
+                        <p class="slds-text-color_error"
+                            style="margin-top: revert; margin-bottom: revert; white-space: nowrap;">No suggestions
+                            available.</p>
+                    </template>
+                </table>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="goodData" label="Good Data Quality">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col"></th>
+                            <th scope="col" style="width: 15%;">
+                                <div class="slds-truncate slds-cell-wrap">Field Name</div>
+                            </th>
+                            <th scope="col" style="width: 20%;">
+                                <div class="slds-truncate slds-cell-wrap">Field Value</div>
+                            </th>
+                            <th scope="col" style="width: 30%;">
+                                <div class="slds-truncate slds-cell-wrap">Output Message</div>
+                            </th>
+                            <th scope="col" style="width: 10%;">
+                                <div class="slds-truncate slds-cell-wrap">Rating</div>
+                            </th>
+                            <th scope="col" style="width: 25%;">
+                                <div class="slds-truncate slds-cell-wrap">Suggestion</div>
+                            </th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template if:true={hasGoodData}>
+                            <template for:each={goodDataList} for:item="row">
+                                <tr key={row.fieldname} class="goodData">
+                                    <td>
+                                        <lightning-input type="checkbox" data-field={row.fieldname}
+                                            onchange={handleCheckboxChange}></lightning-input>
+                                    </td>
+                                    <td style="word-break: break-word;">
+                                        <div class="slds-truncate slds-cell-wrap">{row.fieldname}</div>
+                                    </td>
+                                    <td style="word-break: break-word;">
+                                        <div class="slds-truncate slds-cell-wrap">{row.fieldValue}</div>
+                                    </td>
+                                    <td style="word-break: break-word;">
+                                        <div class="slds-truncate slds-cell-wrap">{row.OutputMessage}</div>
+                                    </td>
+                                    <td style="word-break: break-word;">
+                                        <div class="slds-truncate slds-cell-wrap">{row.Rating}</div>
+                                    </td>
+                                    <td style="word-break: break-word;">
+
+                                        <div if:true={row.suggestValue}>
+                                            <button title={row.suggestionReason} onclick={handleFixTypo}
+                                                data-field={row.fieldname} data-value={row.suggestValue}
+                                                class="slds-button slds-button_success slds-button_pill">
+                                                <span class="slds-m-right_xx-small">{row.suggestValue}</span>
+                                                <lightning-icon icon-name="utility:check" size="x-small"
+                                                    alternative-text="Tick"></lightning-icon>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <lightning-icon icon-name="action:question_post_action"
+                                                alternative-text="Give Feedback" size="x-small" title="Give feedback"
+                                                class="slds-m-left_x-small feedback-icon" data-field={row.fieldname}
+                                                onclick={handleFeedbackClick}>
+                                            </lightning-icon>
+                                        </div>
+                                    </td>
+                                    <!-- <td><div class="slds-truncate">{row.typoSuggestion}</div></td> -->
+                                </tr>
+                            </template>
+                        </template>
+                        <template if:false={hasGoodData}>
+                            <p class="slds-text-color_error"
+                                style="margin-top: revert; margin-bottom: revert; white-space: nowrap;">No suggestions
+                                available.</p>
+                        </template>
+                    </tbody>
+                </table>
+            </lightning-accordion-section>
+        </lightning-accordion>
+
+
+        <div class="slds-m-top_medium">
+            <lightning-button label="Apply Selected Insights" variant="brand" onclick={handleApplyInsights}
+                disabled={handleButtonVisiblity}></lightning-button>
+            <lightning-button style="margin-left: 1rem;" label="Manage Feedback" variant="brand"
+                onclick={handleManageFeedback}></lightning-button>
+        </div>
+        <!-- <div class="slds-m-top_medium">
+            <lightning-button label="Manage Feedback" variant="brand" onclick={handleManageFeedback}></lightning-button>
+        </div> -->
+    </template>
+
+    <template if:true={showFeedbackModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title slds-hyphenate">Submit Feedback</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-record-edit-form object-api-name="Agent_Feedback__c" onsubmit={handleFeedbackSubmit}
+                        onsuccess={handleFeedbackSuccess} record-id={feedbackRecordId}>
+                        <lightning-input-field field-name="Feedback_Type__c"></lightning-input-field>
+                        <label for="accepted">Correct Value</label>
+                        <lightning-input-field variant="label-hidden" id="accepted" value={selectedValue} field-name="Accepted_Value__c"></lightning-input-field>
+                        <lightning-input-field field-name="Feedback_Description__c" required={feedbackRequired}></lightning-input-field>
+                        <lightning-input-field field-name="Data_Quality__c" value={selectedFieldName}
+                            disabled></lightning-input-field>
+                        <lightning-input-field field-name="Logged_User__c" value={userId}
+                            class="slds-hide"></lightning-input-field>
+                        <lightning-input-field field-name="Action_Type__c" value={actionType}
+                            class="slds-hide"></lightning-input-field>
+                        <lightning-input-field field-name="Lead__c" value={recordId}
+                            class="slds-hide"></lightning-input-field>
+                        <lightning-input-field field-name="Old_Value__c" value={oldValue}
+                            class="slds-hide"></lightning-input-field>
+                        <div style="display: flex; align-items:center; justify-content: space-around">
+                            <lightning-input-field field-name="Active__c"></lightning-input-field>
+                            <lightning-input type="checkbox" label="Remove current suggestion" name="removeSuggestion"
+                                onchange={handleSuggestionChange}></lightning-input>
+                        </div>
+
+                        <div class="slds-m-top_medium">
+                            <lightning-button variant="brand" type="submit" label="Submit"></lightning-button>
+                            <lightning-button variant="neutral" label="Cancel"
+                                onclick={handleCloseFeedback} style="margin-left:10px"></lightning-button>
+                        </div>
+                    </lightning-record-edit-form>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+    <template if:true={showUpdatePopup}>
+        <div class="confirmation-popup" style={popupStyle}>
+            <button class="close-x" title="Close" onclick={closePopup}>
+                <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+            </button>
+            <p>Do you want to update this field?</p>
+            <div class="button-container">
+                <div if:true={showWebsiteBtn}>
+                    <img src={browserLogo} title="Visit Website" onclick={handleWebsite} class="browserLogo" />
+                </div>
+                <button class="slds-button confirm" onclick={confirmUpdate}>
+                    <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                </button>
+                <button class="slds-button close" onclick={cancelUpdate}>
+                    <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                </button>
+            </div>
+
+        </div>
+    </template>
+
+    <template if:true={askForFeedback}>
+        <div class="confirmation-popup" style={popupStyle}>
+            <p>Do you want to provide a feedback here?</p>
+            <div class="button-container">
+                <button class="slds-button confirm" onclick={confirmFeedback}>
+                    <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                </button>
+                <button class="slds-button close" onclick={cancelFeedback}>
+                    <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                </button>
+            </div>
+
+        </div>
+    </template>
+
+    <template if:true={showConfirmationPopup}>
+        <div class="confirmation-popup" style={popupStyle}>
+            <p>Are you sure you want to apply the selected insights?</p>
+            <div class="button-container">
+                <button class="slds-button slds-button_neutral" onclick={confirmApplyInsights}>Yes</button>
+                <button class="slds-button slds-button_neutral" onclick={cancelApplyInsights}>No</button>
+            </div>
+        </div>
+    </template>
+
+    <template if:true={showDeclineModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title slds-hyphenate" tabindex="-1">Disqualify Reason</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-textarea name="input6" required label="Reason" value={disqualificationInsight}
+                        onchange={handleDeclineReason} rows="5" class="textAreaBody"></lightning-textarea>
+                    <div class="slds-m-top_medium">
+                        <lightning-button variant="brand" type="submit" onclick={handleSubmit}
+                            label="Submit"></lightning-button>
+                        <lightning-button variant="neutral" label="Cancel" onclick={handleClose} style="margin-left:10px"></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

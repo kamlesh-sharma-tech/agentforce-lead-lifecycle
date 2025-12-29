@@ -1,0 +1,91 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+        <div class="slds-col">
+            <lightning-button class="slds-m-left_small" variant="brand"
+            label="Share Selected" onclick={handleShareSelected} disabled={isShareBtnVisible}></lightning-button>
+        </div>
+
+        <div class="slds-col slds-shrink-none">
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh Recommendations"
+            title="Refresh Recommendations" onclick={handleRefreshRecommendation}
+            class=""></lightning-button-icon>
+        </div>
+    </div>
+
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+        <thead>
+            <tr class="slds-line-height_reset">
+                <th scope="col" style="width: 0%">
+                    <div class="slds-truncate">
+                        <lightning-input type="checkbox" class="selectAllCheckbox"
+                            onchange={handleSelectAll}>
+                        </lightning-input>
+                    </div>
+                </th>
+                <th scope="col">
+                    <div class="slds-truncate slds-cell-wrap">Action Type</div>
+                </th>
+                <th scope="col">
+                    <div class="slds-truncate slds-cell-wrap">Name</div>
+                </th>
+                <th scope="col">
+                    <div class="slds-truncate slds-cell-wrap">Resource</div>
+                </th>
+                <th scope="col" style="text-align: end;">
+                    <div class="slds-truncate slds-cell-wrap">Action</div>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <template if:true={rows.length}>
+                <template for:each={rows} for:item="row">
+                    <tr key={row.id}>
+                    <td>
+                        <lightning-input type="checkbox" data-id={row.id}
+                                        onchange={handleCheckboxChange}></lightning-input>
+                    </td>
+                    <td>
+                        <div class="slds-truncate slds-cell-wrap">{row.actionType}</div>
+                    </td>
+                    <td>
+                        <template if:true={row.clickedLink}>
+                            <div class="slds-truncate slds-cell-wrap">
+                                <a href={row.clickedLink} target="_blank" rel="noopener">{row.clickedLink}</a>
+                            </div>
+                        </template>
+
+                        <template if:true={row.webinarName}>
+                            <div class="slds-truncate slds-cell-wrap">{row.webinarName}</div>
+                        </template>
+
+                        <template if:true={row.blogTitle}>
+                            <div class="slds-truncate slds-cell-wrap">{row.blogTitle}</div>
+                        </template>
+                    </td>
+                    <td>
+                        <template if:true={row.knowledgeArticleLink}>
+                            <div class="slds-truncate slds-cell-wrap">
+                                <a href={row.knowledgeArticleLink} target="_blank" rel="noopener">{row.knowledgeArticleTitle}</a>
+                            </div>
+                            
+                        </template>
+                    </td>
+                    <td style="text-align: end;">
+                        <lightning-button variant="neutral" label="Share" data-id={row.id}
+                                        title="Share" onclick={handleShareSingle}></lightning-button>
+                    </td>
+                    </tr>
+                </template>
+            </template>
+            <template if:false={rows.length}>
+            <tr>
+                <td colspan="5" class="slds-text-align_center slds-text-color_weak">No recommendations</td>
+            </tr>
+            </template>
+        </tbody>
+    </table>
+</template>

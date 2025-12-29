@@ -1,0 +1,39 @@
+<template>
+    <div class="custom-body">
+        <div class="container">
+            <canvas lwc:dom="manual" class="score-canvas" width="300" height="150"></canvas>
+
+            <!-- Lead Score Marker -->
+            <div class="score-mark-wrapper" style={tooltipStyle}>
+                <div class="score-mark-dot" onmouseover={showLeadScoreToolTip} onmouseout={hideLeadScoreToolTip}>{totalLeadScore}</div>
+                <template if:true={showLeadScoreTooltipFlag}>
+                    <div class="custom-tooltip">Lead Score</div>
+                </template>
+            </div>
+
+            <!-- Min Score Marker -->
+            <div class="score-mark-wrapper" style={minScoreStyle}>
+                <div class="score-mark-dot" onmouseover={showMinTooltip} onmouseout={hideMinTooltip}>{minScore}</div>
+                <template if:true={showMinTooltipFlag}>
+                    <div class="custom-tooltip">Min Score</div>
+                </template>
+            </div>
+
+            <!-- Max Score Marker -->
+            <div class="score-mark-wrapper" style={maxScoreStyle}>
+                <div class="score-mark-dot" onmouseover={showMaxTooltip} onmouseout={hideMaxTooltip}>{maxScore}</div>
+                <template if:true={showMaxTooltipFlag}>
+                    <div class="custom-tooltip">Max Score</div>
+                </template>
+            </div>
+
+            <!-- Left Label (0) -->
+            <div class="gauge-label left-label">0</div>
+
+            <!-- Right Label (100) -->
+            <div class="gauge-label right-label">100</div>
+
+
+        </div>
+    </div>
+</template>

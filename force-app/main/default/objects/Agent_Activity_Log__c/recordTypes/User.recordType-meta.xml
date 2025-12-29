@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User</fullName>
+    <active>true</active>
+    <label>User</label>
+    <picklistValues>
+        <picklist>Agent_Used__c</picklist>
+        <values>
+            <fullName>Agentforce</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChatGpt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gemini</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

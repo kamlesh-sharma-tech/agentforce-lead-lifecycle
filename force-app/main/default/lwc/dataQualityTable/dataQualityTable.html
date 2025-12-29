@@ -1,0 +1,53 @@
+<template>
+    <div class="container">
+        <h2>Data Quality Insights</h2>
+
+        <template if:true={data}>
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>Field Name</th>
+                        <th>Value</th>
+                        <th>Insight</th>
+                        <th>Rating</th>
+                        <th>Typo Suggestion</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={data} for:item="row">
+                        <tr key={row.fieldName}>
+                            <td><strong>{row.fieldName}</strong></td>
+                            <td>{row.value}</td>
+                            <td>{row.insight}</td>
+                            <td class="rating">{row.rating}</td>
+                            <td>{row.suggestion}</td>
+                            <td>
+                                <template if:true={row.hasTypo}>
+                                    <button class="fix-typo" onclick={handleFixTypo} data-id={row.fieldName}>Fix Typo</button>
+                                </template>
+                                <button class="next-steps" onclick={handleNextSteps} data-id={row.fieldName}>Next Steps</button>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+
+        <template if:false={data}>
+            <p>No data available.</p>
+        </template>
+
+        <!-- Modal for Next Steps -->
+        <template if:true={showModal}>
+            <section class="modal">
+                <div class="modal-content">
+                    <h3>Next Steps for {selectedField}</h3>
+                    <button onclick={handleFetchClient}>Fetch Information from Client</button>
+                    <button onclick={handleUpdateManually}>Update Manually</button>
+                    <button class="close-btn" onclick={closeModal}>Close</button>
+                </div>
+            </section>
+        </template>
+    </div>
+</template>
